@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>Billionaire Checkout | Spend the fortune</title>
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">B</span><span>BILLIONAIRE<span class="brand-light">CHECKOUT</span></span></a>
+    <div class="header-right"><span class="live-dot"></span> SIMULATORE DI SPESA <span class="header-pill">VIRTUAL MONEY</span></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE ULTIMATE SHOPPING CHALLENGE</p>
+        <h1>Il lusso non ha<br><em>limiti.</em></h1>
+        <p class="hero-description">Scegli un miliardario, entra nel suo mondo e prova a spendere ogni singolo euro. Auto da sogno, isole private e acquisti completamente fuori di testa.</p>
+        <a class="scroll-link" href="#choose">SCEGLI IL TUO PATRIMONIO <span>↓</span></a>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-card"><span class="hero-card-label">YOUR NEXT PURCHASE</span><div class="hero-crown">♛</div><strong>NO<br>LIMITS.</strong><span class="hero-card-foot">THE BILLIONAIRE EXPERIENCE</span></div>
+        <div class="floating-tag tag-top">€ 999.999.999</div><div class="floating-tag tag-bottom">ADD TO CART +</div>
+      </div>
+    </section>
+
+    <section class="section" id="choose">
+      <div class="section-heading"><div><p class="eyebrow">01 / SELECT YOUR BILLIONAIRE</p><h2>Di chi vuoi spendere i soldi?</h2></div><span class="section-note">Seleziona un personaggio per iniziare</span></div>
+      <div class="people-grid" id="people"></div>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+      <div class="dashboard-title"><div><p class="eyebrow">YOUR PRIVATE BANK</p><h2>Il tuo patrimonio</h2></div><span class="currency-badge">EUR €</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>CAPITALE INIZIALE</span><strong id="initial">—</strong><small>Patrimonio di partenza</small></article>
+        <article class="stat-card stat-spent"><span>TOTALE SPESO</span><strong id="spent">€0</strong><small>Il valore dei tuoi acquisti</small></article>
+        <article class="stat-card stat-remaining"><span>TI RIMANGONO</span><strong id="remaining">—</strong><small>Ancora nel tuo conto virtuale</small></article>
+      </div>
+      <div class="purchase-message" id="purchaseMessage" role="status" aria-live="polite"><span class="message-icon">✦</span><span id="messageText">Pronto a fare shopping? Il patrimonio ti aspetta.</span></div>
+      <div class="progress-area"><div class="progress-label"><span>Patrimonio utilizzato</span><strong id="percent">0%</strong></div><div class="progress-track"><div id="bar"></div></div><p id="progressText">Il tuo shopping tour sta per iniziare.</p></div>
+      <div class="chart-panel"><div class="chart-heading"><div><h3>Andamento del patrimonio</h3><p>Speso vs. denaro ancora disponibile</p></div><span class="chart-key"><i></i> SPESO <i class="key-green"></i> RIMANENTE</span></div><canvas id="chart" aria-label="Grafico dei soldi spesi e rimanenti"></canvas></div>
+    </section>
+
+    <section class="shop-layout">
+      <section class="shop-main">
+        <div class="section-heading shop-heading"><div><p class="eyebrow">02 / THE LUXURY STORE</p><h2>Che cosa compriamo?</h2></div><select id="sort" aria-label="Ordina prodotti"><option value="default">In evidenza</option><option value="asc">Prezzo: crescente</option><option value="desc">Prezzo: decrescente</option></select></div>
+        <div class="categories" id="categories"></div>
+        <div class="products-grid" id="products"></div>
+      </section>
+      <aside class="cart-panel">
+        <div class="cart-head"><div><p class="eyebrow">03 / YOUR PURCHASES</p><h2>Il carrello</h2></div><span class="cart-count" id="cartCount">0</span></div>
+        <div class="cart-list" id="cart"><div class="empty-cart"><span>🛍️</span><strong>Il carrello è vuoto</strong><p>Il tuo impero dello shopping ti aspetta.</p></div></div>
+        <div class="cart-bottom"><div class="total-line"><span>Totale acquisti</span><strong id="total">€0</strong></div><button class="checkout-button" id="checkout">CONFERMA ACQUISTO ↗</button><button class="random-button" id="random">ACQUISTO A SORPRESA 🎲</button><button class="clear-button" id="clear">Svuota il carrello</button></div>
+      </aside>
+    </section>
+
+    <section class="challenge-panel"><div><p class="eyebrow">THE FINAL COUNTDOWN</p><h2 id="challenge">La sfida comincia adesso.</h2><p>Riuscirai ad arrivare a zero? Non ci sono limiti alla quantità: puoi acquistare lo stesso articolo tutte le volte che vuoi.</p></div><div class="challenge-icon">✦</div></section>
+    <footer><span>© 2026 BILLIONAIRE CHECKOUT</span><span>SIMULAZIONE A SCOPO DI INTRATTENIMENTO · NESSUN ACQUISTO REALE</span><button id="export">ESPORTA RIEPILOGO ↓</button></footer>
+    <details class="credits"><summary>Fonti delle fotografie e note sui patrimoni</summary><p>Fotografie: Elon Musk, Brian Solis (CC BY 2.0); Donald Trump, fotografia ufficiale della Casa Bianca (pubblico dominio USA); Steve Jobs, Matthew Yohe (CC BY 3.0). Le immagini sono ospitate su Wikimedia Commons. Le stime patrimoniali sono indicative e modificabili nel simulatore; per Steve Jobs si usa una stima storica riferita al 2011.</p><p><label for="custom">Imposta un patrimonio personalizzato (€)</label> <input id="custom" type="number" min="1" step="1000000" placeholder="Es. 500000000000"> <button id="apply">Applica</button></p></details>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
